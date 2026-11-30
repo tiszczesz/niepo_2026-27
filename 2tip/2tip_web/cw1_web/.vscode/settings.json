@@ -1,3 +1,4 @@
 {
-    "specstory.cloudSync.enabled": "never"
+    "specstory.cloudSync.enabled": "never",
+    "github.copilot.editor.enableAutoCompletions": false
 }
