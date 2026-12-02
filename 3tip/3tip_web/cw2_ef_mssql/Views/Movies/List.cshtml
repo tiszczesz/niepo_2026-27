@@ -5,6 +5,8 @@
     @foreach (var movie in Model)
     {
         <li>@movie.Title, reżyser: @movie.Director rok produkcji: @movie.Year
-             cena: @movie.Price zł</li>
+            cena: @movie.Price zł  <a class="btn btn-outline-danger" 
+                                      asp-route-id="@movie.Id" 
+                                      asp-action="DeleteMovie">USUŃ</a></li>
     }
 </ul>

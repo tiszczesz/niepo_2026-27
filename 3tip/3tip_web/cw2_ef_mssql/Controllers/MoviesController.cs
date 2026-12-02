@@ -28,10 +28,19 @@ namespace cw2_ef_mssql.Controllers
             if (ModelState.IsValid)
             {
                 //dodawanie do bazy danych
-              
+                _db.Movies.Add(movie);
+                _db.SaveChanges();
+                //return RedirectToAction(nameof(List));
+                return RedirectToAction("List");
             }
             return View(movie);
             
+        }
+
+        public IActionResult DeleteMovie(int id)
+        {
+            //_db.Movies.Remove()
+            return RedirectToAction(nameof(List));
         }
     }
 }
