@@ -16,5 +16,22 @@ namespace cw2_ef_mssql.Controllers
             List<Movie> movies = _db.Movies.ToList();//Select * from Movies
             return View(movies);
         }
+
+        [HttpGet]
+        public IActionResult AddMovie()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult AddMovie(Movie movie)
+        {
+            if (ModelState.IsValid)
+            {
+                //dodawanie do bazy danych
+              
+            }
+            return View(movie);
+            
+        }
     }
 }

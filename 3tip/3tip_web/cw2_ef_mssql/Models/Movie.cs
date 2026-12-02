@@ -17,9 +17,10 @@ namespace cw2_ef_mssql.Models
        
         [Required(ErrorMessage = "Pole tytuł jest wymagane")]
         [DisplayName("Rok")]
-        public int Year { get; set; }
+        public int? Year { get; set; }
         
         [DisplayName("Cena")]
+        [Required(ErrorMessage = "Pole cena jest wymagane")]
         [Range(0, 100, ErrorMessage = "Cena musi być w przedziale od 0 do 100")]
         public decimal? Price { get; set; }
     }
