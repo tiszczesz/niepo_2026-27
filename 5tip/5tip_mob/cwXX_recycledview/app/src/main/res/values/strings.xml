@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">cwXX_recycledview</string>
+    <string name="task_content_hint">Treść zadania</string>
+    <string name="task_content_required">Wpisz treść zadania</string>
+    <string name="add_task">Dodaj</string>
+    <string name="task_completed">Zadanie wykonane</string>
+    <string-array name="example_tasks">
+        <item>Zrobić zakupy</item>
+        <item>Posprzątać pokój</item>
+        <item>Przygotować obiad</item>
+        <item>Przeczytać książkę</item>
+        <item>Wyjść na spacer</item>
+    </string-array>
+</resources>
