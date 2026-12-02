@@ -3,11 +3,26 @@
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
     <title>@ViewBag.Title</title>
 </head>
 <body>
-    <div>
-        @RenderBody()
-    </div>
+<header class="bg-light p-3">
+    <nav>
+        <ul class="d-flex gap-2" style="list-style-type: none; padding: 0;">
+            <li>
+                    <a class="nav-link" asp-action="List">Lista Filmów</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="container">
+        <div>
+            @RenderBody()
+        </div>
+</main>
+<footer>
+    <p>&copy; 2026 My Movie Database. All rights reserved.</p>
+</footer>
 </body>
 </html>
