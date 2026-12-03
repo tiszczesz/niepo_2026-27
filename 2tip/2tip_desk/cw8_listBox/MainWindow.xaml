@@ -21,7 +21,7 @@
         <Label Grid.Column="0" Grid.Row="0" Content="Podaj kontakt" />
         <TextBox x:Name="tbAddContact" Grid.Column="0" Grid.Row="1" Height="20" ></TextBox>
         <Button FontSize="12" Padding="5" Grid.Column="0" Grid.Row="2" Click="BtnAddContact">Dodaj</Button>
-        <Button FontSize="12" Padding="5" Grid.Column="0" Grid.Row="3" Click="BtnAddContact">Usuń wybrany</Button>
+        <Button FontSize="12" Padding="5" Grid.Column="0" Grid.Row="3" Click="BtnRemoveOne">Usuń wybrany</Button>
         <Button FontSize="12" Padding="5" Grid.Column="0" Grid.Row="4" Click="BtnClearAll">Usuń wszystkie</Button>
         <ListBox x:Name="lbContacts" ScrollViewer.VerticalScrollBarVisibility="Auto" Grid.Row="5" ></ListBox>
     </Grid>

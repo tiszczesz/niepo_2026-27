@@ -27,6 +27,9 @@ namespace cw8_listBox
                 "Alice Johnson",
                 "Bob Brown"
             };
+            // Set the selection mode of the ListBox to single selection
+            lbContacts.SelectionMode = SelectionMode.Single;
+            //lbContacts.ItemsSource = ContactsInit;
             foreach (string s in ContactsInit)
             {
                 lbContacts.Items.Add(s);
@@ -49,6 +52,15 @@ namespace cw8_listBox
         private void BtnClearAll(object sender, RoutedEventArgs e)
         {
             lbContacts.Items.Clear();
+        }
+
+        private void BtnRemoveOne(object sender, RoutedEventArgs e)
+        {
+            if (lbContacts.SelectedItems.Count > 0)
+            {
+                // Remove the selected contact from the list
+                lbContacts.Items.RemoveAt(lbContacts.SelectedIndex);
+            }
         }
     }
 }
