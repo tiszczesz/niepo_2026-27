@@ -27,7 +27,11 @@ namespace cw8_listBox
                 "Alice Johnson",
                 "Bob Brown"
             };
-            lbContacts.ItemsSource = ContactsInit;
+            foreach (string s in ContactsInit)
+            {
+                lbContacts.Items.Add(s);
+            }
+            
         }
 
         private void BtnAddContact(object sender, RoutedEventArgs e)
