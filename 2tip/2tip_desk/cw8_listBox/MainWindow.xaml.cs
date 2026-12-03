@@ -60,6 +60,7 @@ namespace cw8_listBox
             {
                 // Remove the selected contact from the list
                 lbContacts.Items.RemoveAt(lbContacts.SelectedIndex);
+                
             }
         }
     }
