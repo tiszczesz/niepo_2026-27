@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using cw2_obrazki.Models;
 
 namespace cw2_obrazki
 {
@@ -16,9 +17,11 @@ namespace cw2_obrazki
     /// </summary>
     public partial class MainWindow : Window
     {
+        private ImagesRepo _repo;
         public MainWindow()
         {
             InitializeComponent();
+            _repo = new();
         }
     }
 }
