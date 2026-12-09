@@ -8,7 +8,7 @@ type Props = {
 const Child2 = (props: Props) => {
     function handleClick(): string {
         const time = new Date().toLocaleTimeString();
-        props.infoToParent(time);
+        props.infoToParent(time);//reakcja u rodzica
         return time;
     }
 

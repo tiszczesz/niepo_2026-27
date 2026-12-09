@@ -39,6 +39,15 @@ namespace cw2_ef_mssql.Controllers
 
         public IActionResult DeleteMovie(int id)
         {
+            //szukanie filmu do usuniecia
+            var movieToDelete = _db.Movies.FirstOrDefault((m) => m.Id == id);
+            if (movieToDelete != null)
+            {
+                //sql delete from....
+                _db.Movies.Remove(movieToDelete);
+                //wykonanie operacji na bazie
+                _db.SaveChanges();
+            } 
             //_db.Movies.Remove()
             return RedirectToAction(nameof(List));
         }
