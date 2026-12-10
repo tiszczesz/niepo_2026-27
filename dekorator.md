@@ -22,6 +22,40 @@ Napoj (interfejs)
     └── ZMlekiem
 ```
 
+### Diagram klas UML
+
+Poniższy diagram pokazuje relacje między klasami z przykładu: `Kawa` i `DekoratorNapoj` implementują interfejs `Napoj`, konkretne dekoratory dziedziczą po `DekoratorNapoj`, a dekorator przechowuje opakowany napój.
+
+```mermaid
+classDiagram
+    class Napoj {
+        <<interface>>
+        +opis() string
+        +cena() double
+    }
+    class Kawa {
+        +opis() string
+        +cena() double
+    }
+    class DekoratorNapoj {
+        #napoj_ : unique_ptr~Napoj~
+    }
+    class ZCukrem {
+        +opis() string
+        +cena() double
+    }
+    class ZMlekiem {
+        +opis() string
+        +cena() double
+    }
+
+    Napoj <|.. Kawa
+    Napoj <|.. DekoratorNapoj
+    DekoratorNapoj <|-- ZCukrem
+    DekoratorNapoj <|-- ZMlekiem
+    DekoratorNapoj *-- Napoj : opakowuje
+```
+
 ## Przykład w C++
 
 Poniższy program buduje kawę z cukrem i mlekiem. Każdy dodatek jest osobnym obiektem opakowującym napój, a więc dodatki można dowolnie łączyć.
