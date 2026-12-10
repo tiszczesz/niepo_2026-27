@@ -19,6 +19,14 @@ namespace cw9_image
         public MainWindow()
         {
             InitializeComponent();
+            Uri img = new Uri("/Images/k2.jpg", UriKind.Relative);
+            im2.Source = new BitmapImage(img);
+            im2.Width = 200;
+        }
+
+        private void NewWindow(object sender, RoutedEventArgs e)
+        {
+            new Secondwindow().ShowDialog();
         }
     }
 }

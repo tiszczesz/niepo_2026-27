@@ -8,4 +8,16 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Images\k1.jpg" />
+    <None Remove="Images\k2.jpg" />
+    <None Remove="k1.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\k1.jpg" />
+    <Resource Include="Images\k2.jpg" />
+    <Resource Include="k1.jpg" />
+  </ItemGroup>
+
 </Project>

@@ -7,6 +7,10 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-
+     <WrapPanel>
+            <Image x:Name="im1" Source="/k1.jpg" Height="186" Width="268"></Image>
+            <Image x:Name="im2"></Image>
+         <Button Width="314" Click="NewWindow">Nowe okn</Button>
+     </WrapPanel>
     </Grid>
 </Window>
