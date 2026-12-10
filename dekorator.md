@@ -132,7 +132,7 @@ Dekorator dodaje jednak kolejne obiekty i warstwy wywołań, co może utrudnić 
 W przykładzie cena jest typu `double` dla zwięzłości. W rzeczywistym systemie finansowym kwoty zwykle przechowuje się jako całkowitą liczbę najmniejszych jednostek waluty (np. groszy), by uniknąć błędów zaokrągleń zmiennoprzecinkowych.
 
 
-
+## Explicit - wytłumaczenie
 W C++ słowo kluczowe explicit oznacza, że konstruktor lub operator konwersji nie może być używany do automatycznej (niejawnej) konwersji typów.
 
 Najczęściej spotkasz je przy konstruktorach.
