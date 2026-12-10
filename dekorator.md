@@ -54,14 +54,17 @@ public:
 class DekoratorNapoj : public Napoj {
 protected:
     explicit DekoratorNapoj(std::unique_ptr<Napoj> napoj)
-        : napoj_(std::move(napoj)) {}
+        : napoj_(std::move(napoj)) {
+    }
 
     std::unique_ptr<Napoj> napoj_;
 };
 
 class ZCukrem final : public DekoratorNapoj {
 public:
-    using DekoratorNapoj::DekoratorNapoj;
+    explicit ZCukrem(std::unique_ptr<Napoj> napoj)
+        : DekoratorNapoj(std::move(napoj)) {
+    }
 
     std::string opis() const override {
         return napoj_->opis() + ", cukier";
@@ -74,7 +77,9 @@ public:
 
 class ZMlekiem final : public DekoratorNapoj {
 public:
-    using DekoratorNapoj::DekoratorNapoj;
+    explicit ZMlekiem(std::unique_ptr<Napoj> napoj)
+        : DekoratorNapoj(std::move(napoj)) {
+    }
 
     std::string opis() const override {
         return napoj_->opis() + ", mleko";
@@ -91,8 +96,8 @@ int main() {
             std::make_unique<Kawa>()));
 
     std::cout << zamowienie->opis() << ": "
-              << std::fixed << std::setprecision(2)
-              << zamowienie->cena() << " zl\n";
+        << std::fixed << std::setprecision(2)
+        << zamowienie->cena() << " zl\n";
 }
 ```
 
