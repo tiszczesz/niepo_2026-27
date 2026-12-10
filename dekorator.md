@@ -22,6 +22,40 @@ Napoj (interfejs)
     └── ZMlekiem
 ```
 
+### Diagram klas UML
+
+Poniższy diagram pokazuje relacje między klasami z przykładu: `Kawa` i `DekoratorNapoj` implementują interfejs `Napoj`, konkretne dekoratory dziedziczą po `DekoratorNapoj`, a dekorator przechowuje opakowany napój.
+
+```mermaid
+classDiagram
+    class Napoj {
+        <<interface>>
+        +opis() string
+        +cena() double
+    }
+    class Kawa {
+        +opis() string
+        +cena() double
+    }
+    class DekoratorNapoj {
+        #napoj_ : unique_ptr~Napoj~
+    }
+    class ZCukrem {
+        +opis() string
+        +cena() double
+    }
+    class ZMlekiem {
+        +opis() string
+        +cena() double
+    }
+
+    Napoj <|.. Kawa
+    Napoj <|.. DekoratorNapoj
+    DekoratorNapoj <|-- ZCukrem
+    DekoratorNapoj <|-- ZMlekiem
+    DekoratorNapoj *-- Napoj : opakowuje
+```
+
 ## Przykład w C++
 
 Poniższy program buduje kawę z cukrem i mlekiem. Każdy dodatek jest osobnym obiektem opakowującym napój, a więc dodatki można dowolnie łączyć.
@@ -113,6 +147,19 @@ Kod można zapisać jako `dekorator.cpp` i skompilować kompilatorem obsługują
 g++ -std=c++14 -Wall -Wextra -pedantic dekorator.cpp -o dekorator
 ./dekorator
 ```
+
+## move
+std::move(napoj) pozwala przenieść własność napoju zamiast go kopiować. W tym przykładzie napoj jest typu std::unique_ptr<Napoj>, który nie da się skopiować — może mieć tylko jednego właściciela.
+
+Na przykład:
+```C++
+
+: napoj_(std::move(napoj))
+```
+przenosi wskaźnik z parametru konstruktora do pola napoj_. Po przeniesieniu parametr napoj jest pusty. Samo std::move nie przenosi danych — oznacza dla kompilatora: „można użyć tej wartości jak tymczasowej, więc przenieś ją”.
+
+Podobnie  `DekoratorNapoj(std::move(napoj))` przekazuje własność napoju do konstruktora klasy bazowej.
+
 
 ## Jak działa przykład?
 
