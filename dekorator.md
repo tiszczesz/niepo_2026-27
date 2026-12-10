@@ -130,3 +130,63 @@ Wybierz ten wzorzec, gdy:
 Dekorator dodaje jednak kolejne obiekty i warstwy wywołań, co może utrudnić debugowanie, jeśli opakowań jest dużo. Przy jednej prostej, stałej funkcji zwykła metoda lub prosty warunek mogą być czytelniejsze.
 
 W przykładzie cena jest typu `double` dla zwięzłości. W rzeczywistym systemie finansowym kwoty zwykle przechowuje się jako całkowitą liczbę najmniejszych jednostek waluty (np. groszy), by uniknąć błędów zaokrągleń zmiennoprzecinkowych.
+
+
+
+W C++ słowo kluczowe explicit oznacza, że konstruktor lub operator konwersji nie może być używany do automatycznej (niejawnej) konwersji typów.
+
+Najczęściej spotkasz je przy konstruktorach.
+1. Przykład bez explicit
+cpp
+
+class Number {
+public:
+    Number(int x) {
+        // ...
+    }
+};
+
+int main() {
+    Number n = 10; // OK – niejawna konwersja int -> Number
+}
+
+Co się dzieje?
+
+C++ automatycznie wywołuje konstruktor Number(int), mimo że przypisujemy zwykłego inta.
+2. Przykład z explicit
+```cpp
+
+class Number {
+public:
+    explicit Number(int x) {
+        // ...
+    }
+};
+
+int main() {
+    Number n = 10;   // BŁĄD
+    Number n2(10);  // OK
+    Number n3{10};  // OK
+}
+```
+Teraz kompilator nie pozwoli na niejawne przekształcenie int w Number.
+3. Po co używać explicit?
+
+Żeby uniknąć przypadkowych konwersji i błędów.
+
+Przykład:
+```cpp
+
+class User {
+public:
+    explicit User(int id) {}
+};
+
+void login(User user) {}
+
+int main() {
+    login(123);      // BŁĄD
+    login(User(123)); // OK
+}
+```
+Bez explicit można byłoby przypadkowo przekazać zwykłą liczbę zamiast obiektu User.
