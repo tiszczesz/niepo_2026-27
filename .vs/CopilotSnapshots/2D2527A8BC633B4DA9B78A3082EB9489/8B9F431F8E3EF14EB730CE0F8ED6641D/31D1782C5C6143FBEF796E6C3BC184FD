@@ -1,0 +1,17 @@
+﻿# Visual Studio user settings and cache
+.vs/
+*.vcxproj.user
+
+# C++ build outputs
+**/Debug/
+**/Release/
+**/x64/
+**/Win32/
+**/ipch/
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.lib
+*.exp
