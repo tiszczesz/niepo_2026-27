@@ -137,7 +137,7 @@ W C++ słowo kluczowe explicit oznacza, że konstruktor lub operator konwersji n
 
 Najczęściej spotkasz je przy konstruktorach.
 1. Przykład bez explicit
-cpp
+```cpp
 
 class Number {
 public:
@@ -149,7 +149,7 @@ public:
 int main() {
     Number n = 10; // OK – niejawna konwersja int -> Number
 }
-
+```
 Co się dzieje?
 
 C++ automatycznie wywołuje konstruktor Number(int), mimo że przypisujemy zwykłego inta.
