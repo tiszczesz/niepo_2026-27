@@ -18,17 +18,13 @@
             <?php
             $status = 'policjant';
             if (isset($_POST['status'])) {
-                $status = $_POST['status'];
+            $status = $_POST['status'];
             }
             ?>
             <form asp-action="Index" method="POST">
-                <input type="radio" asp-for="Status" checked value="policjant" id="policjant"
-                 @* <?php if ($status == 'policjant') { echo 'checked'; } ?> *@
-                 >
+                <input type="radio" asp-for="Status" checked value="policjant" id="policjant" @* <?php if ($status == 'policjant') { echo 'checked'; } ?> *@>
                 <label for="policjant">Policjant</label>
-                <input type="radio" name="Status" value="ratownik" id="ratownik"
-                 @* <?php if ($status == 'ratownik') { echo 'checked'; } ?> *@
-                 >
+                <input type="radio" asp-for="Status" value="ratownik" id="ratownik" @* <?php if ($status == 'ratownik') { echo 'checked'; } ?> *@>
                 <label for="ratownik">Ratownik</label>
                 <button>Pokaż</button>
             </form>
@@ -54,6 +50,15 @@
                           </tr>";
                 }
                 ?> *@
+                @if (Model.People != null)
+                    @foreach (Person person in Model.People)
+                    {
+                        <tr>
+                            <td>@person.Id</td>
+                            <td>@person.FirstName</td>
+                            <td>@person.LastName</td>
+                        </tr>
+                    }
             </table>
         </section>
         <section id="right">
@@ -67,6 +72,14 @@
                     echo "<li>{$wiersz['id']} {$wiersz['nazwisko']}</li>";
                 }
                 ?> *@
+                @if (ViewBag.peopleNull != null)
+                {
+                    @foreach (var p in ViewBag.peopleNull as List<Person>)
+                    {
+                        <li>@ViewBag.p?.Id @ViewBag.p?.LastName</li>
+                    }
+                }
+               
             </ol>
             <form action="index.php" method="POST">
                 <label for="id_personel">Wybierz id osoby z listy:</label>
