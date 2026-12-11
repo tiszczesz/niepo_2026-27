@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:3000
+
+GET {{baseUrl}}/
+
+GET {{baseUrl}}/about
+
+GET {{baseUrl}}/api/users
+
+GET {{baseUrl}}/index
+
+GET {{baseUrl}}/form
+
+POST {{baseUrl}}/result
+Content-Type: application/x-www-form-urlencoded
+
+firstname=Jan&lastname=Kowalski&age=25&date=2026-12-11
+
+POST {{baseUrl}}/result
+Content-Type: application/x-www-form-urlencoded
+
+firstname=Jan&lastname=&age=&date=2026-12-11
+
+GET {{baseUrl}}/getinfo
+
+GET {{baseUrl}}/public/style.css
+
+GET {{baseUrl}}/public/script.js
+
+GET {{baseUrl}}/public/poczta.jpg
+
+GET {{baseUrl}}/public/firma.png
+
+GET {{baseUrl}}/public/brak-pliku.jpg
+
+GET {{baseUrl}}/nieznana-strona
