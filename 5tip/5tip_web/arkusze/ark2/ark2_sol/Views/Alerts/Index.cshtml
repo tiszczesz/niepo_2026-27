@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@model IndexViewModels
+<!DOCTYPE html>
 <html lang="pl">
 
 <head>
@@ -20,10 +21,14 @@
                 $status = $_POST['status'];
             }
             ?>
-            <form action="index.php" method="POST">
-                <input type="radio" name="status" value="policjant" id="policjant" <?php if ($status == 'policjant') { echo 'checked'; } ?>>
+            <form asp-action="Index" method="POST">
+                <input type="radio" asp-for="Status" checked value="policjant" id="policjant"
+                 @* <?php if ($status == 'policjant') { echo 'checked'; } ?> *@
+                 >
                 <label for="policjant">Policjant</label>
-                <input type="radio" name="status" value="ratownik" id="ratownik" <?php if ($status == 'ratownik') { echo 'checked'; } ?>>
+                <input type="radio" name="Status" value="ratownik" id="ratownik"
+                 @* <?php if ($status == 'ratownik') { echo 'checked'; } ?> *@
+                 >
                 <label for="ratownik">Ratownik</label>
                 <button>Pokaż</button>
             </form>
