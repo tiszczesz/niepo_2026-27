@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "price": 39.99
+  },
+  { "id": 2, "title": "Solaris", "author": "Stanislaw Lem", "price": 29.99 },
+  { "id": 3, "title": "Solaris2", "author": "Stanislaw Lem", "price": 69.99 },
+  { "id": 4, "title": "Solaris3", "author": "Stanislaw Lem", "price": 129.99 }
+]
