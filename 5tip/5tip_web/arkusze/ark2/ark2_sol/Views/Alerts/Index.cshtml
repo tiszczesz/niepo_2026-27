@@ -74,7 +74,7 @@
                 ?> *@
                 @if (ViewBag.peopleNull != null)
                 {
-                    @foreach (var p in ViewBag.peopleNull as List<Person>)
+                    @foreach (Person p in ViewBag.peopleNull)
                     {
                         <li>@ViewBag.p?.Id @ViewBag.p?.LastName</li>
                     }
