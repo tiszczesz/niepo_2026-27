@@ -75,15 +75,16 @@
                 @if (ViewBag.peopleNull != null)
                 {
                     @foreach (Person p in ViewBag.peopleNull)
+
                     {
-                        <li>@ViewBag.p?.Id @ViewBag.p?.LastName</li>
+                        <li>@p.Id @p.LastName</li>
                     }
                 }
                
             </ol>
-            <form action="index.php" method="POST">
+            <form asp-action="Index" method="POST">
                 <label for="id_personel">Wybierz id osoby z listy:</label>
-                <input type="number" name="id_personel" id="id_personel">
+                <input type="number" asp-for="Alert.PersonelId">
                 <button name="submit">Dodaj zgłoszenie</button>
             </form>
             @* <?php
