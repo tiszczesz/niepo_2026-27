@@ -27,6 +27,10 @@ namespace ark2_sol.Controllers
         {
             vm.People =  _repo.GetPeople(vm.Status);
             ViewBag.peopleNull = _repo.GetNotNull();
+            if (vm.Alert != null)
+            {
+                _repo.InsertNewAlert(vm.Alert);
+            }
             return View(vm);
         }
 
